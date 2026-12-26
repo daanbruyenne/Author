@@ -371,10 +371,12 @@ function api(action, token) {
       }
     };
 
-    script.onerror = () => {
-      cleanup();
-      reject(new Error('De server is momenteel niet bereikbaar.'));
-    };
+  script.onerror = () => {
+  cleanup();
+  reject(new Error(
+    'Verbinding mislukt. Controleer of de Apps Script-webapp openbaar toegankelijk is en of de URL klopt.'
+  ));
+};
 
     const params = new URLSearchParams({
       action,
