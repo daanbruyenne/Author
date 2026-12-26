@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172d3d">
+  <meta name="description" content="Officiële website van auteur Daan Bruyenne. Ontdek Aethoria — De Vergeten Bloedlijn.">
+  <title>Daan Bruyenne — Auteur</title>
+  <style>
+    :root {
+      --navy: #172d3d;
+      --navy-deep: #102331;
+      --cream: #f3eee4;
+      --paper: #e9e1d3;
+      --ink: #1d2b31;
+      --muted: #aeb9b8;
+      --accent: #d7b995;
+      --line: rgba(243,238,228,.18);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; }
+    .topbar {
+      position: absolute; z-index: 5; top: 0; left: 0; width: 100%;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 27px clamp(22px, 6vw, 88px); color: var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { text-decoration: none; font-family: var(--serif); letter-spacing: .22em; font-size: 15px; }
+    nav { display: flex; gap: 30px; }
+    nav a { text-decoration: none; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #e7e2d9; }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      min-height: 690px; height: min(850px, 100svh); background: var(--navy);
+      color: var(--cream); display: flex; align-items: center; position: relative; overflow: hidden;
+      padding: 130px clamp(22px, 10vw, 150px) 90px;
+    }
+    .hero:before {
+      content: ""; position: absolute; width: 650px; height: 650px; border-radius: 50%;
+      right: -120px; top: 60px; border: 1px solid rgba(215,185,149,.15);
+      box-shadow: 0 0 0 65px rgba(215,185,149,.025), 0 0 0 130px rgba(215,185,149,.02);
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 720px; }
+    .eyebrow { color: var(--accent); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; margin: 0 0 25px; }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(54px, 9vw, 112px); line-height: .94; letter-spacing: -.045em; margin: 0; }
+    .hero-sub { margin: 27px 0 0; color: #c9d0ce; font-family: var(--serif); font-size: clamp(18px, 2.2vw, 25px); }
+    .hero-note { margin-top: 60px; color: #aeb9b8; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .section { padding: 110px clamp(22px, 10vw, 150px); }
+    .section-label { color: #8c765f; font-size: 10px; letter-spacing: .25em; text-transform: uppercase; margin: 0 0 22px; }
+    h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5vw, 58px); line-height: 1.05; margin: 0 0 24px; }
+    .about { max-width: 780px; font-family: var(--serif); font-size: 21px; line-height: 1.65; color: #39464a; }
+    .about-small { max-width: 650px; font-size: 15px; line-height: 1.8; color: #647074; }
+    .work { background: var(--navy); color: var(--cream); padding-top: 105px; padding-bottom: 110px; }
+    .work .section-label { color: var(--accent); }
+    .book-grid { display: grid; grid-template-columns: minmax(240px, 390px) minmax(300px, 1fr); gap: clamp(45px, 8vw, 110px); align-items: center; max-width: 1120px; }
+    .cover-wrap { max-width: 390px; margin: 0 auto; position: relative; }
+    .cover-wrap img { display: block; width: 100%; height: auto; box-shadow: 0 28px 65px rgba(0,0,0,.38); }
+    .book-info h2 { margin-bottom: 7px; }
+    .book-subtitle { font-family: var(--serif); font-size: 24px; color: #d8cbb8; margin: 0 0 22px; }
+    .status { display: inline-block; border: 1px solid rgba(215,185,149,.55); color: var(--accent); padding: 8px 12px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 28px; }
+    .blurb { color: #d1d7d4; font-family: var(--serif); font-size: 17px; line-height: 1.75; max-width: 610px; }
+    .book-meta { margin-top: 28px; color: #aeb9b8; font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 34px;
+      padding: 16px 23px; background: var(--accent); color: var(--navy-deep);
+      text-decoration: none; text-transform: uppercase; letter-spacing: .13em; font-size: 10px;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .button:hover { background: #ead4b9; transform: translateY(-2px); }
+    .reader-signup { background: #e9e1d3; }
+    .reader-signup-inner { max-width: 760px; }
+    .reader-intro { color: #5e6a6d; line-height: 1.8; max-width: 620px; font-size: 14px; }
+    .reader-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 34px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #39464a; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .field input { width: 100%; padding: 14px 13px; border: 1px solid #c9c0b2; background: #f7f3ec; color: var(--ink); font: 14px var(--sans); border-radius: 0; }
+    .field input:focus { outline: 2px solid #a88d6d; outline-offset: 1px; }
+    .optional { color: #7a8585; font-size: 10px; letter-spacing: 0; text-transform: none; }
+    .consent { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; color: #5e6a6d; font-size: 12px; line-height: 1.6; }
+    .consent input { margin-top: 3px; }
+    .privacy-note { grid-column: 1 / -1; color: #737d7d; font-size: 11px; line-height: 1.7; }
+    .form-status { grid-column: 1 / -1; min-height: 20px; color: #39464a; font-size: 13px; line-height: 1.6; }
+    .reader-form button { grid-column: 1 / -1; justify-self: start; border: 0; cursor: pointer; font-family: var(--sans); }
+    .reader-form button:disabled { opacity: .6; cursor: wait; }
+    .contact { background: var(--paper); display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; }
+    .contact p { color: #5e6a6d; line-height: 1.8; max-width: 450px; font-size: 14px; }
+    .socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+    .socials a { border-bottom: 1px solid #a9a092; padding: 8px 0; margin-right: 22px; text-decoration: none; font-size: 12px; letter-spacing: .08em; }
+    .socials a:hover { color: #8c6745; }
+    footer { background: var(--navy-deep); color: #aeb9b8; padding: 27px clamp(22px, 6vw, 88px); display: flex; justify-content: space-between; gap: 20px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    @media (max-width: 760px) {
+      .topbar { padding: 21px 22px; align-items: flex-start; }
+      nav { gap: 13px; flex-wrap: wrap; justify-content: flex-end; max-width: 55%; }
+      nav a { font-size: 9px; }
+      .hero { min-height: 610px; height: 85svh; padding-top: 140px; }
+      .hero:before { right: -420px; top: 160px; }
+      .section { padding-top: 78px; padding-bottom: 78px; }
+      .book-grid, .contact { grid-template-columns: 1fr; }
+      .reader-form { grid-template-columns: 1fr; }
+      .field.full, .consent, .privacy-note, .form-status, .reader-form button { grid-column: 1; }
+      .cover-wrap { width: min(78%, 320px); }
+      .book-info { text-align: left; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">DAAN BRUYENNE</a>
+    <nav aria-label="Hoofdnavigatie">
+      <a href="#over">Over mij</a>
+      <a href="#werk">Mijn werk</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Auteur · Verhalenverteller</p>
+        <h1>Daan<br>Bruyenne.</h1>
+        <p class="hero-sub">Verhalen die beginnen op papier<br>en verder leven in je verbeelding.</p>
+        <p class="hero-note">Schrijven · Theater · Verhalen</p>
+      </div>
+    </section>
+
+    <section class="section" id="over">
+      <p class="section-label">01 / Over mij</p>
+      <h2>Een verhaal begint<br>met een idee.</h2>
+      <p class="about">Ik ben Daan Bruyenne. Ik hou me bezig met verhalen, theater en de wereld die achter een personage schuilgaat.</p>
+      <p class="about-small">Mijn achtergrond in woordkunst, drama en musical heeft mijn interesse in personages, dialogen en scènes mee gevormd. Met schrijven geef ik die verbeelding een andere plek: op papier, in een wereld die ik zelf kan opbouwen. Op deze website verzamel ik mijn schrijfwerk en projecten.</p>
+    </section>
+
+    <section class="section work" id="werk">
+      <p class="section-label">02 / Mijn werk</p>
+      <div class="book-grid">
+        <div class="cover-wrap">
+          <img src="aethoria-cover.png" alt="Boekomslag van Aethoria — De Vergeten Bloedlijn, Boek I">
+        </div>
+        <div class="book-info">
+          <p class="eyebrow">Een fantasyroman</p>
+          <h2>AETHORIA</h2>
+          <p class="book-subtitle">De Vergeten Bloedlijn</p>
+          <span class="status">In ontwikkeling</span>
+          <p class="blurb">Maren Lind kent haar plaats in de wereld. Ze heeft een thuis, een familie en genoeg zorgen om zich niet met geheimzinnige verhalen bezig te houden. Tot een onbekende student haar vertelt over een vergeten geboorte-inschrijving: een regel die niet klopt, een kind dat nooit vermeld had mogen worden en een naam die Maren niets zegt — Vael-Khor. Wat begint met vragen over haar afkomst, voert haar naar een wereld waarvan ze niet wist dat die bestond. En hoe verder ze zoekt, hoe moeilijker het wordt om haar oude leven achter zich te laten.</p>
+          <p class="book-meta">Boek I · De Vergeten Bloedlijn</p>
+          <a class="button" href="#proeflezer">Word proeflezer</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reader-signup" id="proeflezer">
+      <div class="reader-signup-inner">
+        <p class="section-label">AETHORIA · Proeflezers</p>
+        <h2>Lees mee vanaf het begin.</h2>
+        <p class="reader-intro">Wil je als een van de eersten kennismaken met Aethoria? Vul hieronder je gegevens in om je aan te melden als proeflezer. Ik bekijk elke aanvraag persoonlijk.</p>
+        <form class="reader-form" id="readerForm">
+          <div class="field">
+            <label for="voornaam">Voornaam *</label>
+            <input id="voornaam" name="voornaam" autocomplete="given-name" required maxlength="80">
+          </div>
+          <div class="field">
+            <label for="familienaam">Familienaam *</label>
+            <input id="familienaam" name="familienaam" autocomplete="family-name" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="email">E-mailadres *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+          </div>
+          <div class="field">
+            <label for="telefoon">Telefoonnummer <span class="optional">(optioneel)</span></label>
+            <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="leeftijd">Leeftijd *</label>
+            <input id="leeftijd" name="leeftijd" type="number" min="1" max="120" inputmode="numeric" required>
+          </div>
+          <label class="consent"><input type="checkbox" id="nieuwsbrief" name="nieuwsbrief" value="true"> <span>Ik wil ook de nieuwsbrief ontvangen met updates over Aethoria en de proeflezersgroep. Dit is optioneel en heeft geen invloed op mijn aanmelding.</span></label>
+          <p class="privacy-note">Je gegevens worden gebruikt om je aanvraag te behandelen en, als je daarvoor kiest, om je updates te sturen. Je telefoonnummer is optioneel. Je kunt op elk moment vragen om je gegevens te laten aanpassen of verwijderen via <a href="mailto:bruyenne.d@gmail.com">bruyenne.d@gmail.com</a>.</p>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <button class="button" id="submitReader" type="submit">Aanvraag versturen</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div>
+        <p class="section-label">03 / Contact</p>
+        <h2>Blijf op de hoogte.</h2>
+        <p>Nieuwe projecten, updates over Aethoria en een blik achter de schermen. Je vindt ze op mijn sociale media.</p>
+        <a class="button" href="mailto:bruyenne.d@gmail.com">Stuur een e-mail</a>
+      </div>
+      <div>
+        <p class="section-label">Volg mijn werk</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/daanbruyenne/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://www.tiktok.com/@daanbruyenne" target="_blank" rel="noopener">TikTok ↗</a>
+          <a href="https://www.facebook.com/search/top?q=daan%20bruyenne" target="_blank" rel="noopener">Facebook ↗</a>
+        </div>
+        <p style="margin-top:34px">E-mail<br><a href="mailto:bruyenne.d@gmail.com">bruyenne.d@gmail.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Daan Bruyenne</span>
+    <span>Officiële auteurswebsite</span>
+  </footer>
+  <script>
+    const READER_ENDPOINT = "https://script.google.com/macros/s/AKfycbxnhJsbMxZKdZ67q4a9Rxe-AGtbMQKem0WfASh2TuMc9_KS3FjGAJ0e4JeiixxE6TN1BA/exec";
+    const readerForm = document.getElementById("readerForm");
+    const formStatus = document.getElementById("formStatus");
+    const submitReader = document.getElementById("submitReader");
+
+    readerForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!readerForm.reportValidity()) return;
+      const data = new FormData(readerForm);
+      const payload = {
+        voornaam: String(data.get("voornaam") || "").trim(),
+        familienaam: String(data.get("familienaam") || "").trim(),
+        email: String(data.get("email") || "").trim(),
+        telefoon: String(data.get("telefoon") || "").trim(),
+        leeftijd: String(data.get("leeftijd") || "").trim(),
+        nieuwsbrief: document.getElementById("nieuwsbrief").checked
+      };
+      submitReader.disabled = true;
+      submitReader.textContent = "Bezig met versturen…";
+      formStatus.textContent = "Je aanvraag wordt verstuurd…";
+      try {
+        await fetch(READER_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        formStatus.textContent = "Je aanvraag is verzonden. Bedankt voor je interesse! Als je niets hoort, neem dan contact op via bruyenne.d@gmail.com.";
+        readerForm.reset();
+      } catch (error) {
+        formStatus.textContent = "Er ging iets mis bij het versturen. Probeer het later opnieuw of mail naar bruyenne.d@gmail.com.";
+      } finally {
+        submitReader.disabled = false;
+        submitReader.textContent = "Aanvraag versturen";
+      }
+    });
+  </script>
+</body>
+</html>
